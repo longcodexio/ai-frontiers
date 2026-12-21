@@ -203,12 +203,10 @@ jobs:
           TESTING: "true"
         run: |
           # Start API in background
-          cd api && uvicorn main:app --host 0.0.0.0 --port 8000 &
-          cd ..
+          (cd api && uvicorn main:app --host 0.0.0.0 --port 8000) &
 
           # Start frontend in background
-          cd frontend && npm run start &
-          cd ..
+          (cd frontend && npm run start) &
 
           # Wait for services to be ready with health checks
           echo "Waiting for API to be ready..."
