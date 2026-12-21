@@ -55,6 +55,7 @@ jobs:
 
       - name: Install dependencies
         run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install -r requirements.txt
           pip install pytest pytest-asyncio pytest-cov pytest-mock httpx
 
@@ -175,6 +176,7 @@ jobs:
 
       - name: Install dependencies
         run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install -r requirements.txt
           cd frontend
           npm ci
@@ -267,7 +269,7 @@ jobs:
     name: Deploy to Production
     runs-on: ubuntu-latest
     needs: [docker-build, e2e-test]
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push' && vars.DEPLOY_ENABLED == 'true'
 
     steps:
       - name: Checkout code
